@@ -1,6 +1,20 @@
 # Drop Network Architecture
 
-Current application version: `0.0.171`
+Current application version: `0.0.174`
+
+### Mobile look and motion (0.0.174)
+
+Motion lives in CSS. `site-shell.css` owns shell and shared page motion,
+`home.css` the homepage. The tab bar floats above the safe area; a
+`.site-tab-indicator` slides to the active tab using `--tab-index`, which
+`Layout.tsx` derives from the path (`/request/:id` counts as Requests; profile and
+auth routes count as the account tab). `Layout` also tucks the header
+(`.site-header-tucked`) on downward scroll past 140px below 981px. The drawer and
+desktop More menu use `@starting-style`. Cards reveal through
+`animation-timeline: view()` inside `@supports`. Wizard steps (`.search-stage-fields > *`,
+`.guided-form-page`) slide in when shown. Entry animations use `backwards` fill and
+the route wrapper animates opacity only, so fixed sheets keep the viewport as their
+containing block. Every animation has a `prefers-reduced-motion: reduce` override.
 
 ### Web-first mobile website (0.0.173)
 

@@ -6,7 +6,7 @@
 
 This contains everything you need to run your app locally.
 
-Current version: `0.0.173`
+Current version: `0.0.174`
 
 The public child safety standard is at `/safety#child-safety`. It explicitly
 prohibits child sexual abuse and exploitation, points to the in-app safety
@@ -29,7 +29,10 @@ requests, community, accounts and administration. Since 0.0.173 phones and
 tablets get the full website (no app-download cover) with an app-style bottom
 tab bar (Home, Donors, Requests, Community, Sign in/Account) that hides while
 typing, a compact Join action, collapsible footer groups and a phone-first
-homepage search. Website theme styles live in `src/styles/`.
+homepage search. Version 0.0.174 adds the mobile look and motion layer: a
+floating tab bar with a sliding highlight, a header that tucks away on scroll,
+an animated homepage and wizard steps, and scroll reveals. All of it respects
+reduced-motion settings. Website theme styles live in `src/styles/`.
 
 Version 0.0.170 applies the selected community homepage redesign, with blood group
 and district selection continuing into the existing donor-search flow. Shared web

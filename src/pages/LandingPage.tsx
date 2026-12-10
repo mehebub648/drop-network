@@ -89,7 +89,7 @@ export default function LandingPage({ user }: { user: any }) {
           </Select>
         </label>
         {searchError && <p className="home-search-error" role="alert">{searchError}</p>}
-        <button className="button button-primary home-find-button" type="submit"><Search aria-hidden="true" />Find donors</button>
+        <button className={`button button-primary home-find-button ${bloodGroup && district ? 'home-find-ready' : ''}`} type="submit"><Search aria-hidden="true" />Find donors</button>
       </form>
     </section>
 

@@ -167,3 +167,12 @@ review that open `PLAN.md` limitation before replacing a populated table.
 - Changelog file names must use this format: `v<old-version>-<new-version>-changelog.md`.
 - Keep changelog text short, clear, and easy to read.
 - Example sequence: `changelog/v0.0.1-0.0.2-changelog.md`, then `changelog/v0.0.2-0.0.3-changelog.md`.
+
+## Learned
+- Without local Docker, preview CSS/markup changes by injecting a `<style>` with the
+  new rules into `https://findadrop.org` in the browser pane; inspection only,
+  nothing is deployed. If browser-pane screenshots crop the right edge at phone
+  widths, open a fresh tab and set the viewport there.
+- Keep entry animations on page wrappers opacity-only or `backwards`-filled:
+  a lingering `transform` makes `position: fixed` sheets inside the page anchor
+  to that element instead of the viewport.

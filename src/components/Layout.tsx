@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { Link, NavLink, useLocation } from 'react-router';
 import { ArrowRight, Bell, CircleHelp, Droplet, FileText, Home, Info, LifeBuoy, LogOut, Menu, MessagesSquare, MoreHorizontal, Search, ShieldCheck, UserRound, UserRoundPlus, UsersRound, X } from 'lucide-react';
 import Footer from './Footer';
@@ -38,12 +38,17 @@ export default function Layout({ children, user, onLogout, otpBypassEnabled }: {
   const [menuOpen, setMenuOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [headerTucked, setHeaderTucked] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
   const mobilePanel = useRef<HTMLDivElement>(null);
   const moreButton = useRef<HTMLButtonElement>(null);
   const moreMenu = useRef<HTMLDivElement>(null);
   const { pathname } = useLocation();
   const embedded = document.documentElement.dataset.dropAndroid === 'true';
+  const accountPath = /^\/(profile|login|register|forgot-password)(\/|$)/.test(pathname);
+  const activeTab = accountPath
+    ? tabNavigation.length
+    : tabNavigation.findIndex(({ to, end }) => end ? pathname === to : pathname === to || pathname.startsWith(`${to}/`) || (to === '/requests' && pathname.startsWith('/request/')));
 
   useEffect(() => {
     let active = true;
@@ -60,11 +65,25 @@ export default function Layout({ children, user, onLogout, otpBypassEnabled }: {
   useEffect(() => { setMenuOpen(false); setMoreOpen(false); }, [pathname]);
 
   useEffect(() => {
-    const update = () => setScrolled(window.scrollY > 8);
+    // Track scroll offset for the header shadow, and direction so phones can
+    // tuck the header away while reading down and bring it back on scroll up.
+    let lastY = window.scrollY;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const y = Math.max(0, window.scrollY);
+      setScrolled(y > 8);
+      if (Math.abs(y - lastY) < 6) return;
+      setHeaderTucked(y > 140 && y > lastY);
+      lastY = y;
+    };
+    const schedule = () => { if (!frame) frame = window.requestAnimationFrame(update); };
     update();
-    window.addEventListener('scroll', update, { passive: true });
-    return () => window.removeEventListener('scroll', update);
+    window.addEventListener('scroll', schedule, { passive: true });
+    return () => { window.removeEventListener('scroll', schedule); if (frame) window.cancelAnimationFrame(frame); };
   }, []);
+
+  useEffect(() => { setHeaderTucked(false); }, [pathname]);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -116,7 +135,7 @@ export default function Layout({ children, user, onLogout, otpBypassEnabled }: {
   return (
     <div className={`web-shell site-shell ${user ? 'web-shell-member site-shell-member' : ''} ${embedded ? 'web-shell-embedded site-shell-embedded' : 'site-shell-tabbed'}`}>
       <a href="#main-content" className="web-skip-link">Skip to main content</a>
-      <header className={`site-header ${scrolled ? 'site-header-scrolled' : ''}`}>
+      <header className={`site-header ${scrolled ? 'site-header-scrolled' : ''} ${headerTucked && !menuOpen ? 'site-header-tucked' : ''}`}>
         <div className="site-header-inner">
           <Link to="/" className="site-brand" aria-label="drop. home">
             <span className="site-brand-mark"><Droplet fill="currentColor" aria-hidden="true" /></span>
@@ -163,8 +182,9 @@ export default function Layout({ children, user, onLogout, otpBypassEnabled }: {
         {!embedded && <Footer compact />}
       </div>
       {!embedded && <nav aria-label="Quick navigation" className="site-tabbar">
-        {tabNavigation.map(({ label, to, icon: Icon, end }) => <NavLink key={to} to={to} end={end} className="site-tab"><Icon aria-hidden="true" /><span>{label}</span></NavLink>)}
-        <NavLink to={user ? '/profile' : '/login'} className={({ isActive }) => `site-tab ${isActive || pathname === '/register' ? 'active' : ''}`}>
+        <span className="site-tab-indicator" aria-hidden="true" data-visible={activeTab >= 0} style={{ '--tab-index': Math.max(activeTab, 0) } as CSSProperties} />
+        {tabNavigation.map(({ label, to, icon: Icon, end }, index) => <NavLink key={to} to={to} end={end} className={`site-tab ${activeTab === index ? 'active' : ''}`}><Icon aria-hidden="true" /><span>{label}</span></NavLink>)}
+        <NavLink to={user ? '/profile' : '/login'} className={`site-tab ${activeTab === tabNavigation.length ? 'active' : ''}`}>
           {user ? <span className="site-tab-avatar" aria-hidden="true">{String(user.name || 'D').charAt(0).toUpperCase()}{unread > 0 && <i />}</span> : <UserRound aria-hidden="true" />}
           <span>{user ? 'Account' : 'Sign in'}</span>{user && unread > 0 && <span className="sr-only">, {unread} unread notifications</span>}
         </NavLink>

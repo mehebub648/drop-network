@@ -415,9 +415,9 @@ export default function SearchCriteriaForm({
                     type="button"
                     aria-pressed={selected}
                     onClick={() => onChange({ ...value, blood_group: group })}
-                    className={`flex min-h-12 items-center justify-center rounded-xl border text-sm font-extrabold transition-colors ${
+                    className={`flex min-h-14 items-center justify-center rounded-2xl border text-base font-extrabold transition-colors sm:min-h-12 sm:rounded-xl sm:text-sm ${
                       selected
-                        ? 'border-primary bg-primary text-white shadow-sm'
+                        ? 'border-primary bg-primary text-white shadow-[0_12px_22px_-14px_rgb(201_43_75/0.9)]'
                         : 'border-slate-200 bg-white text-slate-800 hover:border-rose-200 hover:bg-rose-50'
                     }`}
                   >
