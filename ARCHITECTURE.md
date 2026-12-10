@@ -1,6 +1,6 @@
 # Drop Network Architecture
 
-Current application version: `0.0.177`
+Current application version: `0.0.178`
 
 The public `/safety#child-safety` standard documents the existing native safety
 ticket path and community report path. Authorized operations staff review those

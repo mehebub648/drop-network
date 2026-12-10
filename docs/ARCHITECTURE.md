@@ -1,6 +1,16 @@
 # Drop Network Architecture
 
-Current application version: `0.0.177`
+Current application version: `0.0.178`
+
+### Leaner donor search (0.0.178)
+
+The donor-search wizard shows one question per step with no helper sentence.
+After step 1 a `.search-group-chip` ("B+ · Change") replaces the old eyebrow and
+link; the progress rail shows short labels only. `RequesterRolePicker` options are
+one line each with distinct icons. The page heading is just "Find blood donors"
+and the privacy note is one line. The district picker sheet closes from an X in
+its title row (no bottom button) and grows to the full height on screens under
+561px tall, so more districts show above the keyboard.
 
 ### On-screen keyboard (0.0.177)
 

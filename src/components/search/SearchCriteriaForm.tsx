@@ -37,12 +37,7 @@ const QUESTIONS = [
   'Who are you?'
 ] as const;
 
-const STEP_HELP = [
-  'Choose the blood group the patient needs.',
-  'Choose where the patient will receive blood.',
-  'Choose a collection hospital or blood bank, or continue without one.',
-  'Tell donors whether you are the patient, a relative, or helping someone else.'
-] as const;
+const STEP_LABELS = ['Blood group', 'Location', 'Hospital', 'Your role'] as const;
 
 function normalized(value: string) {
   return value.trim().toLocaleLowerCase('en');
@@ -126,11 +121,18 @@ function DistrictPicker({
               role="dialog"
               aria-modal="true"
               aria-labelledby={titleId}
-              className="search-district-dialog flex max-h-[85dvh] w-full flex-col rounded-t-3xl bg-white p-5 shadow-2xl sm:max-w-lg sm:rounded-3xl sm:p-6"
+              className="search-district-dialog flex max-h-[85dvh] [@media(max-height:560px)]:max-h-[calc(100dvh_-_0.75rem)] w-full flex-col rounded-t-3xl bg-white p-5 shadow-2xl sm:max-w-lg sm:rounded-3xl sm:p-6"
             >
-              <div>
-                <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-primary">Location</p>
-                <h3 id={titleId} className="mt-1 text-xl font-extrabold text-slate-950">Choose a district</h3>
+              <div className="flex items-center justify-between gap-3">
+                <h3 id={titleId} className="text-xl font-extrabold text-slate-950">Choose a district</h3>
+                <button
+                  type="button"
+                  onClick={close}
+                  aria-label="Close"
+                  className="-mr-2 flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-slate-600 hover:bg-slate-100"
+                >
+                  <X className="h-5 w-5" aria-hidden="true" />
+                </button>
               </div>
               <label className="relative mt-4 block">
                 <span className="sr-only">Search districts</span>
@@ -161,10 +163,10 @@ function DistrictPicker({
                   </button>
                 )}
               </label>
-              <p id={resultId} role="status" aria-live="polite" className="mt-3 text-xs font-bold text-slate-600">
+              <p id={resultId} role="status" aria-live="polite" className="sr-only">
                 {filteredDistricts.length} district{filteredDistricts.length === 1 ? '' : 's'}
               </p>
-              <div id={`${resultId}-list`} role="listbox" aria-label="Districts" className="mt-2 min-h-0 flex-1 overflow-y-auto rounded-2xl border border-slate-200 p-1.5">
+              <div id={`${resultId}-list`} role="listbox" aria-label="Districts" className="mt-3 min-h-0 flex-1 overflow-y-auto overscroll-contain rounded-2xl border border-slate-200 p-1.5">
                 {filteredDistricts.map((district, index) => (
                   <button
                     key={district}
@@ -193,7 +195,6 @@ function DistrictPicker({
                   <p className="p-4 text-sm font-semibold text-slate-600">No district matches that search.</p>
                 )}
               </div>
-              <button type="button" onClick={close} className="button button-secondary mt-4 w-full">Close district picker</button>
             </section>
           </div>
         </ModalPortal>
@@ -241,9 +242,7 @@ export default function SearchCriteriaForm({
   const [upazilaDonorCounts, setUpazilaDonorCounts] = useState<Record<string, number> | undefined>();
   const facilityListId = useId();
   const facilityInputRef = useRef<HTMLInputElement>(null);
-  const question = activeStep === 1 && value.blood_group
-    ? `Where is ${value.blood_group} blood needed?`
-    : QUESTIONS[activeStep];
+  const question = QUESTIONS[activeStep];
   const upazilas = useMemo(() => getUpazilasForDistrict(value.district), [value.district]);
 
   useEffect(() => {
@@ -380,28 +379,26 @@ export default function SearchCriteriaForm({
   return (
     <form onSubmit={submit} className={`search-criteria-form ${compact ? 'search-criteria-compact' : ''}`}>
       <aside className="search-progress" aria-label="Search progress">
-        <p>Find your donor</p>
-        <ol>{['Blood group', 'Location', 'Collection facility', 'Your role'].map((label, index) => <li key={label} aria-current={activeStep === index ? 'step' : undefined} className={index < activeStep ? 'is-complete' : ''}><span>{index < activeStep ? <Check size={14} aria-hidden="true" /> : index + 1}</span><div>{label}<small>{['Choose the group needed', 'District and upazila', 'Hospital or blood bank', 'Who you are helping'][index]}</small></div></li>)}</ol>
-        <div className="search-progress-note">You can search freely. Donor contact details stay protected.</div>
+        <ol>{STEP_LABELS.map((label, index) => <li key={label} aria-current={activeStep === index ? 'step' : undefined} className={index < activeStep ? 'is-complete' : ''}><span>{index < activeStep ? <Check size={14} aria-hidden="true" /> : index + 1}</span><div>{label}</div></li>)}</ol>
       </aside>
       <div className="search-stage">
-      <div className="search-stage-heading">
-        <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-primary">
-          {activeStep > 0 && value.blood_group ? `Finding ${value.blood_group} donors` : 'Donor search'}
-        </p>
-        {activeStep > 0 && value.blood_group && !skipBloodGroup && (
-          <button type="button" onClick={() => setActiveStep(0)} className="rounded-lg px-2 py-1.5 text-xs font-extrabold text-primary hover:bg-rose-50">
-            Change blood group
-          </button>
-        )}
-      </div>
+      {activeStep > 0 && value.blood_group && (
+        <div className="search-stage-heading">
+          {skipBloodGroup ? (
+            <span className="search-group-chip">{value.blood_group}</span>
+          ) : (
+            <button type="button" onClick={() => setActiveStep(0)} className="search-group-chip" aria-label={`Blood group ${value.blood_group}. Change blood group`}>
+              {value.blood_group}<span aria-hidden="true">·</span><span className="font-bold">Change</span>
+            </button>
+          )}
+        </div>
+      )}
 
       <div
         key={activeStep}
         className="search-stage-fields"
       >
         <h2>{question}</h2>
-        <p className="mt-2 text-sm font-medium leading-6 text-slate-600">{STEP_HELP[activeStep]}</p>
 
         {activeStep === 0 && (
           <fieldset className="mt-5">

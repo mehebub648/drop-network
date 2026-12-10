@@ -259,11 +259,7 @@ export default function DonorSearchPage({
       {!hasQuery && (
         <header className="web-page-heading web-page-heading-illustrated search-page-heading">
           <Doodle kind="search" className="page-heading-doodle" />
-          <div>
-            <p className="eyebrow">Donor search</p>
-            <h1 className="page-title">Find a nearby helper.</h1>
-            <p className="page-description">Blood group. Place. Done.</p>
-          </div>
+          <h1 className="page-title">Find blood donors</h1>
         </header>
       )}
       <section className={hasQuery ? 'search-results-heading' : 'search-workspace'}>
@@ -440,19 +436,10 @@ export default function DonorSearchPage({
         </section>
       )}
 
-      <aside className="search-privacy-note">
-        <div className="flex gap-4">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-slate-500">
-            <ShieldCheck className="h-5 w-5" aria-hidden="true" />
-          </span>
-          <div>
-            <h2 className="font-extrabold text-slate-950">Private donor search</h2>
-            <p className="mt-1 max-w-3xl text-sm leading-6 text-slate-600">
-              Donor numbers stay protected. You choose a donor first, then use the request flow when you need to contact them.
-            </p>
-          </div>
-        </div>
-      </aside>
+      <p className="search-privacy-note flex items-center justify-center gap-2 text-center text-sm text-slate-600">
+        <ShieldCheck className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+        Donor numbers stay private.
+      </p>
 
       {profileDonor && (
         <DonorProfileSummary
