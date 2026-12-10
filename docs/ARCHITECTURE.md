@@ -1,6 +1,17 @@
 # Drop Network Architecture
 
-Current application version: `0.0.176`
+Current application version: `0.0.177`
+
+### On-screen keyboard (0.0.177)
+
+`index.html` sets `interactive-widget=resizes-content`, so Android browsers shrink
+the page above the keyboard. `src/lib/useKeyboardViewport.ts` (used by `Layout`
+outside the embedded app) keeps `--visual-viewport-height` current and, on phones,
+scrolls a focused suggestion field (`input[role=combobox]`, or a long `Select`
+trigger) to the top of the visible area. While such a field is focused and
+expanded, `site-shell.css` tucks the header and slides sticky form actions away,
+and the facility and reason lists cap their height to the visible area. The
+`Select` popup positions against `visualViewport`.
 
 ### Node runtime (0.0.176)
 

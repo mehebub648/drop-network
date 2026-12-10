@@ -19,6 +19,9 @@
 - The website is the main product on every device. Never gate mobile browsers
   behind an app-download screen or push visitors to install the Android app.
   The mobile bottom tab bar lives in `Layout.tsx` / `site-shell.css`.
+- New text fields with a suggestion list should be `input[role="combobox"]` with
+  `aria-expanded`, and size the list with `--visual-viewport-height`, so
+  `useKeyboardViewport` and `site-shell.css` keep it usable above the phone keyboard.
 
 ## Plan File (PLAN.md)
 - Read [PLAN.md](./docs/PLAN.md) before starting work and check whether any planned item covers the current task.

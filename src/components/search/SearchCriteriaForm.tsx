@@ -540,7 +540,7 @@ export default function SearchCriteriaForm({
                       Type the hospital or blood bank instead.
                     </div>
                   ) : matchingFacilities.length ? (
-                    <ul id={facilityListId} role="listbox" aria-label={`Registered facilities in ${value.district}`} className="max-h-48 overflow-y-auto overscroll-contain p-1.5">
+                    <ul id={facilityListId} role="listbox" aria-label={`Registered facilities in ${value.district}`} className="max-h-[min(12rem,max(7.5rem,calc(var(--visual-viewport-height,100dvh)_-_11rem)))] overflow-y-auto overscroll-contain p-1.5">
                       {matchingFacilities.map((item, index) => (
                         <li key={item.registryCode}>
                           <button

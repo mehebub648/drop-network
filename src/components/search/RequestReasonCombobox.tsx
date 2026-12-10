@@ -99,7 +99,7 @@ export default function RequestReasonCombobox({
       </button>
 
       {open && (
-        <ul id={listId} role="listbox" aria-label="Common reasons blood is needed" className="request-reason-options mt-2 max-h-64 overflow-y-auto rounded-2xl border border-slate-200 bg-white p-1.5 shadow-xl shadow-slate-900/10">
+        <ul id={listId} role="listbox" aria-label="Common reasons blood is needed" className="request-reason-options mt-2 max-h-[min(16rem,max(7.5rem,calc(var(--visual-viewport-height,100dvh)_-_7rem)))] overflow-y-auto overscroll-contain rounded-2xl border border-slate-200 bg-white p-1.5 shadow-xl shadow-slate-900/10">
           {options.map((option, index) => (
             <li key={option.value}>
               <button

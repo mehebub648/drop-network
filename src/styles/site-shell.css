@@ -203,6 +203,11 @@
     .site-shell-tabbed :is(.search-step-navigation, .profile-editor-actions) { bottom: var(--site-tabbar-space); }
     .site-shell-tabbed:has(:is(input:not([type='checkbox'], [type='radio'], [type='button'], [type='submit'], [type='range']), textarea, [contenteditable='true']):focus) .site-tabbar { opacity: 0; transform: translateY(calc(100% + 24px)); pointer-events: none; }
     .site-shell-tabbed:has(:is(input:not([type='checkbox'], [type='radio'], [type='button'], [type='submit'], [type='range']), textarea, [contenteditable='true']):focus) :is(.search-step-navigation, .profile-editor-actions) { bottom: 0; }
+    /* A field with open suggestions gets the space above the keyboard: the header
+       tucks away and sticky actions step aside (layout unchanged, so no jump). */
+    .site-shell-tabbed:has(input[role='combobox'][aria-expanded='true']:focus) .site-header { transform: translateY(-100%); box-shadow: none; }
+    .site-shell-tabbed:has(input[role='combobox'][aria-expanded='true']:focus) :is(.search-step-navigation, .profile-editor-actions) { opacity: 0; transform: translateY(calc(100% + 12px)); pointer-events: none; }
+    .site-shell-tabbed :is(.search-step-navigation, .profile-editor-actions) { transition: opacity 180ms ease, transform 220ms var(--site-ease-out); }
     .site-footer .site-footer-inner { padding-bottom: 16px; }
   }
   @media (max-width: 700px) {
@@ -231,4 +236,5 @@
     .site-shell :is(.search-stage-fields > *, .guided-form-page, .search-stage button[aria-pressed='true'], .guided-form button[aria-pressed='true'], .search-progress li > span, .empty-state) { animation: none; transition: none; }
     .site-shell .step-flow-heading progress::-webkit-progress-value { transition: none; }
     .site-shell .site-header-tucked { transform: none; }
+    .site-shell-tabbed :is(.search-step-navigation, .profile-editor-actions) { transition: none; }
   }

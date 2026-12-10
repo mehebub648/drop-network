@@ -6,7 +6,7 @@
 
 This contains everything you need to run your app locally.
 
-Current version: `0.0.176`
+Current version: `0.0.177`
 
 The public child safety standard is at `/safety#child-safety`. It explicitly
 prohibits child sexual abuse and exploitation, points to the in-app safety
@@ -34,6 +34,8 @@ floating tab bar with a sliding highlight, a header that tucks away on scroll,
 an animated homepage and wizard steps, and scroll reveals. All of it respects
 reduced-motion settings. Version 0.0.175 simplifies the homepage hero to a headline,
 one supporting line and the blood-group search card with a single privacy note.
+Version 0.0.177 keeps fields with suggestions usable while the phone keyboard
+is open.
 Website theme styles live in `src/styles/`.
 
 Version 0.0.170 applies the selected community homepage redesign, with blood group

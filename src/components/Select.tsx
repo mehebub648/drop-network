@@ -43,8 +43,12 @@ export default function Select({ children, value, defaultValue, onChange, classN
     const position = () => {
       if (!trigger.current) return;
       const rect = trigger.current.getBoundingClientRect();
-      const below = window.innerHeight - rect.bottom - 12;
-      const above = rect.top - 12;
+      // Measure against the area the on-screen keyboard leaves visible.
+      const viewport = window.visualViewport;
+      const viewTop = viewport?.offsetTop ?? 0;
+      const viewBottom = viewport ? viewport.offsetTop + viewport.height : window.innerHeight;
+      const below = viewBottom - rect.bottom - 12;
+      const above = rect.top - viewTop - 12;
       const upwards = below < 220 && above > below;
       const available = Math.max(120, upwards ? above : below);
       panel.style.left = `${Math.max(8, Math.min(rect.left, window.innerWidth - rect.width - 8))}px`;
@@ -57,7 +61,13 @@ export default function Select({ children, value, defaultValue, onChange, classN
     panel.querySelector<HTMLInputElement>('input')?.focus();
     window.addEventListener('resize', position);
     window.addEventListener('scroll', position, true);
-    return () => { window.removeEventListener('resize', position); window.removeEventListener('scroll', position, true); if (panel.matches(':popover-open')) panel.hidePopover(); };
+    window.visualViewport?.addEventListener('resize', position);
+    window.visualViewport?.addEventListener('scroll', position);
+    return () => {
+      window.removeEventListener('resize', position); window.removeEventListener('scroll', position, true);
+      window.visualViewport?.removeEventListener('resize', position); window.visualViewport?.removeEventListener('scroll', position);
+      if (panel.matches(':popover-open')) panel.hidePopover();
+    };
   }, [open]);
   useEffect(() => {
     if (!open) return;

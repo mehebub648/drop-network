@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation } from 'react-router';
 import { ArrowRight, Bell, CircleHelp, Droplet, FileText, Home, Info, LifeBuoy, LogOut, Menu, MessagesSquare, MoreHorizontal, Search, ShieldCheck, UserRound, UserRoundPlus, UsersRound, X } from 'lucide-react';
 import Footer from './Footer';
 import { api } from '../lib/api';
+import { useKeyboardViewport } from '../lib/useKeyboardViewport';
 
 const primaryNavigation = [
   { label: 'Find donors', to: '/directory', icon: Search },
@@ -84,6 +85,7 @@ export default function Layout({ children, user, onLogout, otpBypassEnabled }: {
   }, []);
 
   useEffect(() => { setHeaderTucked(false); }, [pathname]);
+  useKeyboardViewport(!embedded);
 
   useEffect(() => {
     if (!menuOpen) return;
