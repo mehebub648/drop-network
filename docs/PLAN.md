@@ -19,10 +19,14 @@ delivered.
   header tuck on scroll, donor-search sticky Continue above the tabs, footer
   `<details>`, call-outcome prompt on mobile, simplified hero, keyboard handling
   for the hospital, reason and long-Select search fields, reduced-motion behavior, and
-  desktop unchanged. Typecheck/bundle were not run locally (no Docker).
-  For 0.0.180 also check the homepage steps section, the centered donor search,
-  one-line result actions, and signed-in pages (profile, editor, admin) now that
-  cards and secondary buttons have visible outlines; those were not previewed.
+  desktop unchanged. 0.0.180 is deployed; its typecheck and 194 unit tests passed
+  in an isolated container on the host, and the public pages passed a hosted browser
+  check at 390 and 1280px. Still check signed-in pages (profile, editor, admin)
+  now that cards and secondary buttons have visible outlines.
+
+- [ ] `.dockerignore` lists `.env.local` but not `.env`, so `COPY . .` puts the
+  production `.env` into the `build`/`dev` stage layers on the host (the shipped
+  `production` stage copies only `dist`/`server`). Add `.env` to `.dockerignore`.
 
 - [ ] Complete Google Play account/declarations/reviewer access and testing gates
   before publication. A free `drop.` record now exists in the Personal account;

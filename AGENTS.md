@@ -191,3 +191,9 @@ review that open `PLAN.md` limitation before replacing a populated table.
   then in the app root `docker compose --project-directory . --env-file .env -p
   panelavo-site-21000-91-108-104-57-mehebub-com -f compose.yml up -d --build --no-deps app`.
   `.env` sets `PORT=127.0.0.1:31000`.
+- The production image build runs only `vite build` (no type check). To type-check
+  on the host without touching the live app, as `site-21000` with the rootless
+  socket: `docker build -q --target dev -t drop-typecheck:tmp . && docker run --rm
+  --network none drop-typecheck:tmp npm run lint`, then `docker rmi drop-typecheck:tmp`.
+  The `build` stage has no `tsc` (production deps only) but runs `npm test`. Never
+  use the `app-dev` service there: it mounts the app root and production secrets.
