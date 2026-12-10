@@ -176,3 +176,12 @@ review that open `PLAN.md` limitation before replacing a populated table.
 - Keep entry animations on page wrappers opacity-only or `backwards`-filled:
   a lingering `transform` makes `position: fixed` sheets inside the page anchor
   to that element instead of the viewport.
+- Production runs Node 22.23.4 (security update, 2026-10-23). It was first applied
+  through a root-owned image-pin override; since 0.0.176 the `Dockerfile` pins
+  `node:22.23.4-bookworm-slim`, so a plain rebuild keeps it. Never lower it.
+- Without the Panelavo MCP, deploy over SSH as `site-21000` against its rootless
+  socket, using the live project name so the same container is replaced:
+  `export XDG_RUNTIME_DIR=/run/user/1004 DOCKER_HOST=unix:///run/user/1004/docker.sock`,
+  then in the app root `docker compose --project-directory . --env-file .env -p
+  panelavo-site-21000-91-108-104-57-mehebub-com -f compose.yml up -d --build --no-deps app`.
+  `.env` sets `PORT=127.0.0.1:31000`.

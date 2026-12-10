@@ -6,7 +6,7 @@
 
 This contains everything you need to run your app locally.
 
-Current version: `0.0.175`
+Current version: `0.0.176`
 
 The public child safety standard is at `/safety#child-safety`. It explicitly
 prohibits child sexual abuse and exploitation, points to the in-app safety

@@ -1,6 +1,11 @@
 # Drop Network Architecture
 
-Current application version: `0.0.175`
+Current application version: `0.0.176`
+
+### Node runtime (0.0.176)
+
+The `Dockerfile` build and production stages use `node:22.23.4-bookworm-slim`,
+matching the security update production has run since 2026-10-23.
 
 ### Simplified homepage hero (0.0.175)
 
