@@ -4,7 +4,7 @@ This file is the live backlog for the project. Agents must read it before
 starting work, remove items once they are completed, and append any new finding
 that deserves tracking. See the "Plan File" section in `AGENTS.md` for the rules.
 
-Status snapshot taken at version `0.0.174`. Items are grouped by how they can be
+Status snapshot taken at version `0.0.175`. Items are grouped by how they can be
 delivered.
 
 ---
@@ -13,11 +13,11 @@ delivered.
 
 ### Code quality / polish
 
-- [ ] Release and verify the 0.0.173–0.0.174 web-first mobile website on
+- [ ] Release and verify the 0.0.173–0.0.175 web-first mobile website on
   `https://findadrop.org/` with a real phone browser: no app cover, floating tabs
   and sliding indicator (`src/components/Layout.tsx`), tab bar hiding while typing,
   header tuck on scroll, donor-search sticky Continue above the tabs, footer
-  `<details>`, call-outcome prompt on mobile, reduced-motion behavior, and
+  `<details>`, call-outcome prompt on mobile, simplified hero, reduced-motion behavior, and
   desktop unchanged. Typecheck/bundle were not run locally (no Docker).
 
 - [ ] Complete Google Play account/declarations/reviewer access and testing gates

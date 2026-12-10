@@ -1,6 +1,16 @@
 # Drop Network Architecture
 
-Current application version: `0.0.174`
+Current application version: `0.0.175`
+
+### Simplified homepage hero (0.0.175)
+
+The hero is the mascot, a two-line headline, one supporting line, and the search
+card (blood group, district, Find donors, one privacy note). The eyebrow, trust
+badges and search-card kicker/description were removed, and their dead legacy
+rules (`.home-confidence`, `.home-intro-links`, `.home-actions`,
+`.home-directory-count`, `.home-search-copy`, `.home-search-kicker`) were deleted
+from `website.css`. `home.css` holds the hero in one block: the mascot sits beside
+the headline above 1199px and above it below that; the hero stacks below 800px.
 
 ### Mobile look and motion (0.0.174)
 

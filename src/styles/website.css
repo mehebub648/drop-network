@@ -86,28 +86,10 @@
 .home-intro h1 span { display: block; }
 .home-intro h1 span:last-child { color: var(--color-primary); }
 .home-intro-copy { max-width: 360px; margin-top: 18px; color: #667085; font-size: 14px; line-height: 1.8; }
-.home-confidence { display: flex; align-items: flex-start; gap: 9px; max-width: 350px; margin-top: 24px; color: #667085; font-size: 12px; line-height: 1.7; }
-.home-confidence svg { width: 16px; height: 16px; flex-shrink: 0; color: #ad6b77; }
-.home-confidence strong { color: #505e6f; font-weight: 550; }
-.home-intro-links { display: flex; gap: 18px; margin-top: 12px; font-size: 12px; }
-.home-intro-links a { display: flex; min-height: 32px; align-items: center; gap: 6px; color: #ab2940; }
-.home-intro-links svg { width: 13px; height: 13px; }
-.home-intro-links a:last-child { color: #667085; }
 .home-search-card { border-left: 1px solid #eceef2; padding-left: 36px; }
-.home-search-copy { display: block; }
-.home-search-icon { display: none; }
-.home-search-kicker { color: #667085; font-size: 12px; font-weight: 550; letter-spacing: .08em; text-transform: uppercase; }
-.home-search-copy h2 { margin-top: 10px; color: #303a48; font-size: 20px; font-weight: 600; letter-spacing: -.02em; line-height: 1.35; }
-.home-search-copy p:last-child { max-width: 340px; margin-top: 9px; color: #667085; font-size: 13px; line-height: 1.75; }
 .home-blood-groups { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 22px; }
 .home-blood-groups button { min-height: 47px; border: 1px solid #e0e5ec; border-radius: 8px; background: #fff; color: #596678; font-size: 15px; font-weight: 550; transition: background 150ms, border-color 150ms; }
 .home-blood-groups button:hover { border-color: #d797a5; background: #fff8fa; }
-.home-actions { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 20px; }
-.home-actions a { display: grid; grid-template-columns: 34px minmax(0, 1fr); align-items: center; gap: 11px; border: 1px solid #e5e8ed; border-radius: 10px; background: white; padding: 18px 14px; }
-.home-actions a:hover { border-color: #d4bbc2; }
-.home-actions a > span:first-child { display: grid; width: 34px; height: 36px; place-items: center; border-radius: 8px; background: #fcf0f3; color: #b4344e; }
-.home-actions svg { width: 17px; height: 17px; stroke-width: 1.65; }
-.home-actions a > svg { display: none; }
 .home-action-copy strong { display: block; font-size: 13px; font-weight: 600; line-height: 1.4; }
 .home-action-copy small { display: block; margin-top: 4px; color: #667085; font-size: 12px; line-height: 1.5; }
 .home-recent { margin-top: 36px; }
@@ -250,7 +232,6 @@
   .web-topbar { padding-inline: 24px; }
   .home-hero { gap: 26px; padding: 28px; }
   .home-search-card { padding-left: 24px; }
-  .home-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .home-request-list { grid-template-columns: minmax(0, 1fr); }
   .search-criteria-form { grid-template-columns: 175px minmax(0, 1fr); }
   .search-progress { padding: 24px 18px; }
@@ -291,8 +272,6 @@
   .home-hero { grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 24px; }
   .home-intro h1 { font-size: 34px; }
   .home-search-card { border-left: 0; border-top: 1px solid #eceef2; padding: 24px 0 0; }
-  .home-actions { gap: 10px; }
-  .home-actions a { grid-template-columns: 1fr; align-items: start; padding: 16px; }
   .home-section-heading { align-items: flex-start; }
   .home-section-heading h2 { font-size: 19px; }
   .home-section-heading > a { flex-shrink: 0; font-size: 12px; }
@@ -364,24 +343,9 @@
 .home-intro > :not(.home-mascot) { position: relative; z-index: 1; }
 .home-mascot { position: absolute; z-index: 0; top: -38px; right: -36px; width: 236px; height: 236px; margin: 0; }
 .home-intro h1 { max-width: 470px; }
-.home-intro-copy, .home-confidence { margin-inline: 0; }
-.home-directory-count { display: inline-flex; align-items: baseline; gap: 7px; width: fit-content; margin-top: 18px; color: var(--color-text-muted); font-size: 13px; font-weight: 650; }
-.home-directory-count svg { width: 18px; height: 18px; align-self: center; color: var(--color-primary); }
-.home-directory-count strong { color: var(--color-primary-dark); font-size: 21px; font-weight: 850; letter-spacing: -.03em; }
-.home-confidence, .home-intro-links { justify-content: flex-start; }
+.home-intro-copy { margin-inline: 0; }
 .home-search-card { align-self: center; padding: 30px; border: 0; border-radius: 37% 23% 31% 19% / 18% 33% 22% 31%; background: #f6f3ff; }
 .home-blood-groups button { border: 0; border-radius: 18px 12px 20px 13px; background: #fff; font-size: 17px; }
-.home-actions { gap: 16px; }
-.home-actions a { min-height: 96px; border: 0; border-radius: 30% 18% 27% 16% / 22% 31% 19% 28%; box-shadow: none; transition: transform 160ms, filter 160ms; }
-.home-actions a:hover { transform: translateY(-3px) rotate(-.4deg); filter: saturate(1.06); box-shadow: none; }
-.home-actions a:nth-child(1) { background: var(--color-blush); }
-.home-actions a:nth-child(2) { background: var(--color-mint); }
-.home-actions a:nth-child(3) { background: var(--color-sky); }
-.home-actions a:nth-child(4) { background: var(--color-lilac); }
-.home-actions a > span:first-child { border: 0; border-radius: 50%; background: #ffffffcc; color: var(--color-primary-dark); }
-.home-actions a:nth-child(2) > span:first-child { color: var(--color-mint-ink); }
-.home-actions a:nth-child(3) > span:first-child { color: var(--color-sky-ink); }
-.home-actions a:nth-child(4) > span:first-child { color: var(--color-lilac-ink); }
 .home-action-copy strong { font-size: 14px; }
 .home-action-copy small { color: var(--color-text-muted); }
 .home-request { border: 0; border-radius: 24px 15px 25px 17px; background: #fff; box-shadow: 0 12px 30px #302b380c; }
@@ -404,8 +368,6 @@
 .drop-doodle { display: block; flex-shrink: 0; width: 140px; height: 140px; object-fit: contain; animation: drop-bob 3.6s ease-in-out infinite; }
 .home-intro h1 { font-size: clamp(28px, 2.6vw, 38px); margin-top: 12px; }
 .home-intro-copy { margin-top: 12px; }
-.home-confidence { margin-top: 14px; }
-.home-search-kicker { color: var(--color-primary-dark); }
 .home-blood-groups { gap: 12px; }
 .home-blood-groups button { display: flex; min-height: 72px; flex-direction: column; align-items: center; justify-content: center; gap: 5px; font-size: 19px; }
 .home-blood-groups button svg { width: 20px; height: 20px; color: var(--color-primary); fill: var(--color-blush); }
@@ -484,8 +446,7 @@
   .home-hero::before { inset: 0 -10px auto; height: 355px; border-radius: 0 0 47% 53% / 0 0 18% 22%; }
   .home-intro { min-height: 0; padding: 190px 4px 32px; text-align: center; }
   .home-mascot { top: -20px; right: auto; left: calc(50% - 105px); width: 210px; height: 210px; }
-  .home-intro-copy, .home-directory-count, .home-confidence { margin-inline: auto; }
-  .home-confidence, .home-intro-links { justify-content: center; }
+  .home-intro-copy { margin-inline: auto; }
   .home-search-card { padding: 24px 18px; border-radius: 30px 40px 32px 42px; }
   .profile-overview { grid-template-columns: auto minmax(0, 1fr); }
   .profile-match-strip { padding-inline: 20px; }
@@ -513,7 +474,6 @@
   .home-search-card { border: 0; }
   .search-progress { border: 0; }
   .home-hero { padding: 0 4px 20px; }
-  .home-actions { gap: 14px; }
   .auth-form-panel { padding: 28px 20px; }
 }
 .home-blood-groups button { position: relative; isolation: isolate; min-height: 90px; padding: 26px 0 20px; gap: 0; border: 0; border-radius: 48%; background: transparent; color: var(--color-primary-dark); box-shadow: none; cursor: pointer; font-size: 20px; transition: transform 150ms ease; }

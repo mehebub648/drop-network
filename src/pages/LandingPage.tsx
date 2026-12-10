@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router';
-import { ArrowRight, CalendarDays, ChevronRight, Droplet, LockKeyhole, MapPin, Search, ShieldCheck, Users } from 'lucide-react';
+import { ArrowRight, CalendarDays, ChevronRight, Droplet, LockKeyhole, MapPin, Search } from 'lucide-react';
 import { api } from '../lib/api';
 import { requestLocation } from '../lib/requestLocation';
 import { readSearchDraft, writeSearchDraft } from '../lib/searchDraft';
@@ -65,20 +65,12 @@ export default function LandingPage({ user }: { user: any }) {
     <section className="home-hero" aria-labelledby="home-title">
       <div className="home-intro">
         <Doodle kind="welcome" className="home-mascot" />
-        <p className="home-eyebrow">A little kindness.</p>
         <h1 id="home-title"><span>A life-changing</span><span>connection.</span></h1>
-        <p className="home-intro-copy">Find blood donors in your community.<br />Search freely. Contact details stay protected.</p>
-        <div className="home-trust">
-          <span><ShieldCheck aria-hidden="true" />Free for everyone</span>
-          <span><Users aria-hidden="true" />Community powered</span>
-          <span><LockKeyhole aria-hidden="true" />Contacts stay protected</span>
-        </div>
+        <p className="home-intro-copy">Find blood donors in your community, free.</p>
       </div>
 
       <form className="home-search-card" aria-labelledby="home-search-title" onSubmit={search}>
-        <div className="home-search-copy">
-          <div><p className="home-search-kicker">Find donors</p><h2 id="home-search-title">Which blood group?</h2><p>Select a blood group and district to find donors near you.</p></div>
-        </div>
+        <h2 id="home-search-title">Which blood group do you need?</h2>
         <div className="home-blood-groups" role="group" aria-label="Blood group needed">
           {groups.map((item, index) => <button ref={index === 0 ? groupRef : undefined} type="button" key={item} aria-label={`${item} blood group`} aria-pressed={bloodGroup === item} onClick={() => chooseGroup(item)}><Droplet aria-hidden="true" fill="currentColor" strokeWidth={0} /><span>{item}</span></button>)}
         </div>
@@ -90,6 +82,7 @@ export default function LandingPage({ user }: { user: any }) {
         </label>
         {searchError && <p className="home-search-error" role="alert">{searchError}</p>}
         <button className={`button button-primary home-find-button ${bloodGroup && district ? 'home-find-ready' : ''}`} type="submit"><Search aria-hidden="true" />Find donors</button>
+        <p className="home-search-note"><LockKeyhole aria-hidden="true" />Free for everyone. Donor numbers stay private.</p>
       </form>
     </section>
 
