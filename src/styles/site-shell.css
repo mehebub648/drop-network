@@ -164,14 +164,11 @@
   /* Wizards: each newly shown step slides in, choices pop, progress glides. */
   .site-shell :is(.search-stage-fields > *, .guided-form-page) { animation: site-step-in 340ms var(--site-ease-out) backwards; }
   .site-shell :is(.search-stage, .guided-form) button[aria-pressed='true'] { animation: site-choice-pop 380ms var(--site-spring); }
-  .site-shell .search-progress li[aria-current=step] > span { animation: site-step-pulse 2.4s ease-in-out infinite; }
-  .site-shell .search-progress li > span { transition: background 250ms ease, border-color 250ms ease, color 250ms ease; }
   .site-shell .step-flow-heading progress::-webkit-progress-value { transition: width 360ms var(--site-ease-out); }
   .site-shell .empty-state { animation: site-rise 520ms var(--site-ease-out) backwards; }
 
   @keyframes site-step-in { from { opacity: 0; transform: translateX(18px); } to { opacity: 1; transform: none; } }
   @keyframes site-choice-pop { 0% { transform: scale(.9); } 60% { transform: scale(1.06); } 100% { transform: none; } }
-  @keyframes site-step-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgb(189 37 64 / 35%); } 50% { box-shadow: 0 0 0 6px rgb(189 37 64 / 0%); } }
   @keyframes site-page-in { from { opacity: 0; } to { opacity: 1; } }
   @keyframes site-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
   @keyframes site-reveal { from { opacity: 0; transform: translateY(26px) scale(.97); } to { opacity: 1; transform: none; } }
@@ -233,7 +230,7 @@
     .site-shell .site-primary-link::after, .site-shell .site-join-link, .site-footer-join, .site-shell .site-header, .site-shell .site-tab, .site-shell .site-tabbar, .site-shell .site-tab-indicator, .site-shell .site-mobile-backdrop, .site-shell .site-mobile-panel, .site-shell .site-more-menu, .site-footer-group > summary svg { transition: none; }
     .site-shell .site-main > *, .site-shell .web-page-heading, .site-shell .web-page-heading .page-heading-doodle, .site-shell .empty-state-doodle, .site-shell .site-mobile-navigation, .site-shell .site-mobile-auth, .site-shell .site-tab > *, .site-shell .site-tab-avatar > i, .site-footer-group[open] > ul { animation: none; }
     .site-shell :is(.home-request, .request-feed-item, .community-post-row, .home-join, .home-recent .home-section-heading) { animation: none; }
-    .site-shell :is(.search-stage-fields > *, .guided-form-page, .search-stage button[aria-pressed='true'], .guided-form button[aria-pressed='true'], .search-progress li > span, .empty-state) { animation: none; transition: none; }
+    .site-shell :is(.search-stage-fields > *, .guided-form-page, .search-stage button[aria-pressed='true'], .guided-form button[aria-pressed='true'], .empty-state) { animation: none; transition: none; }
     .site-shell .step-flow-heading progress::-webkit-progress-value { transition: none; }
     .site-shell .site-header-tucked { transform: none; }
     .site-shell-tabbed :is(.search-step-navigation, .profile-editor-actions) { transition: none; }

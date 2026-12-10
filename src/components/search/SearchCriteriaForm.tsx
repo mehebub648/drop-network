@@ -37,7 +37,6 @@ const QUESTIONS = [
   'Who are you?'
 ] as const;
 
-const STEP_LABELS = ['Blood group', 'Location', 'Hospital', 'Your role'] as const;
 
 function normalized(value: string) {
   return value.trim().toLocaleLowerCase('en');
@@ -378,9 +377,6 @@ export default function SearchCriteriaForm({
 
   return (
     <form onSubmit={submit} className={`search-criteria-form ${compact ? 'search-criteria-compact' : ''}`}>
-      <aside className="search-progress" aria-label="Search progress">
-        <ol>{STEP_LABELS.map((label, index) => <li key={label} aria-current={activeStep === index ? 'step' : undefined} className={index < activeStep ? 'is-complete' : ''}><span>{index < activeStep ? <Check size={14} aria-hidden="true" /> : index + 1}</span><div>{label}</div></li>)}</ol>
-      </aside>
       <div className="search-stage">
       {activeStep > 0 && value.blood_group && (
         <div className="search-stage-heading">
@@ -398,7 +394,7 @@ export default function SearchCriteriaForm({
         key={activeStep}
         className="search-stage-fields"
       >
-        <h2>{question}</h2>
+        <h2><span className="sr-only">Step {activeStep + 1} of {QUESTIONS.length}: </span>{question}</h2>
 
         {activeStep === 0 && (
           <fieldset className="mt-5">
