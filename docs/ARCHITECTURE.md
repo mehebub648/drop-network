@@ -1,6 +1,13 @@
 # Drop Network Architecture
 
-Current application version: `0.0.180`
+Current application version: `0.0.181`
+
+### Docker build context (0.0.181)
+
+`.dockerignore` excludes every `.env*` file. The `dev` and `build` stages run
+`COPY . .`, so any env file left in the app root (such as a server-side
+`.env.pre-*` backup) would otherwise sit in their image layers. Nothing reads env
+files at build time; Compose passes runtime settings from the host `.env`.
 
 ### Site-wide design pass (0.0.180)
 

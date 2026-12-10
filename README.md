@@ -6,7 +6,7 @@
 
 This contains everything you need to run your app locally.
 
-Current version: `0.0.180`
+Current version: `0.0.181`
 
 The public child safety standard is at `/safety#child-safety`. It explicitly
 prohibits child sexual abuse and exploitation, points to the in-app safety
@@ -41,6 +41,7 @@ Version 0.0.179 removes the donor-search step tracker. Version 0.0.180 is a
 site-wide design pass: a "How drop. works" homepage section, one blood-group
 order everywhere, visible cards and secondary buttons, a centered donor search,
 one-line result actions, tidier menus and footer, and better info and 404 pages.
+Version 0.0.181 keeps every `.env*` file out of Docker build images.
 Website theme styles live in `src/styles/`.
 
 Version 0.0.170 applies the selected community homepage redesign, with blood group

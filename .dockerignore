@@ -3,8 +3,9 @@ dist
 build
 .lancedb
 .media
-.env
-.env.local
+# Every env file, including server-side backups such as .env.pre-*: none are read
+# at build time, and Compose passes runtime settings from the host .env.
+.env*
 .git
 .gitignore
 coverage

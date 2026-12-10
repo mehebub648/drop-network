@@ -4,7 +4,7 @@ This file is the live backlog for the project. Agents must read it before
 starting work, remove items once they are completed, and append any new finding
 that deserves tracking. See the "Plan File" section in `AGENTS.md` for the rules.
 
-Status snapshot taken at version `0.0.180`. Items are grouped by how they can be
+Status snapshot taken at version `0.0.181`. Items are grouped by how they can be
 delivered.
 
 ---
@@ -23,10 +23,6 @@ delivered.
   in an isolated container on the host, and the public pages passed a hosted browser
   check at 390 and 1280px. Still check signed-in pages (profile, editor, admin)
   now that cards and secondary buttons have visible outlines.
-
-- [ ] `.dockerignore` lists `.env.local` but not `.env`, so `COPY . .` puts the
-  production `.env` into the `build`/`dev` stage layers on the host (the shipped
-  `production` stage copies only `dist`/`server`). Add `.env` to `.dockerignore`.
 
 - [ ] Complete Google Play account/declarations/reviewer access and testing gates
   before publication. A free `drop.` record now exists in the Personal account;
