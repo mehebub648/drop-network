@@ -13,13 +13,11 @@ const primaryNavigation = [
 ];
 
 const secondaryNavigation = [
-  { label: 'Overview', to: '/', icon: Home, end: true },
   { label: 'Add donors', to: '/contribute', icon: UserRoundPlus, end: false },
   { label: 'My device requests', to: '/device-requests', icon: FileText, end: false },
   { label: 'Donation safety', to: '/safety', icon: ShieldCheck, end: false },
   { label: 'Help & support', to: '/contact', icon: LifeBuoy, end: false },
-  { label: 'Partners', to: '/partners', icon: MessagesSquare, end: false },
-  { label: 'Administration', to: '/admin', icon: ShieldCheck, end: false }
+  { label: 'Partners', to: '/partners', icon: MessagesSquare, end: false }
 ];
 
 // Phone and tablet browsers get app-style tabs for the main journeys.
@@ -168,10 +166,10 @@ export default function Layout({ children, user, onLogout, otpBypassEnabled }: {
         <div ref={mobilePanel} id="site-mobile-navigation" className="site-mobile-panel" role="dialog" aria-modal="true" aria-label="Site navigation" tabIndex={-1}>
           <div className="site-mobile-heading"><strong>Menu</strong><button type="button" onClick={() => { setMenuOpen(false); menuButton.current?.focus(); }} aria-label="Close navigation menu"><X aria-hidden="true" /></button></div>
           <nav aria-label="Mobile navigation" className="site-mobile-navigation">
-            <p>Explore</p><NavLink to="/" end><Home aria-hidden="true" />Overview</NavLink>
+            <p>Explore</p><NavLink to="/" end><Home aria-hidden="true" />Home</NavLink>
             {primaryNavigation.map(({ label, to, icon: Icon }) => <NavLink key={to} to={to}><Icon aria-hidden="true" />{label}</NavLink>)}
             <p>More from drop.</p>
-            {secondaryNavigation.filter(item => item.to !== '/').map(({ label, to, icon: Icon }) => <NavLink key={to} to={to}><Icon aria-hidden="true" />{label}</NavLink>)}
+            {secondaryNavigation.map(({ label, to, icon: Icon }) => <NavLink key={to} to={to}><Icon aria-hidden="true" />{label}</NavLink>)}
             {user && <><p>Your space</p><NavLink to="/profile"><UserRound aria-hidden="true" />My account</NavLink><NavLink to="/profile/responses"><Bell aria-hidden="true" />Notifications{unread > 0 ? ` (${unread > 99 ? '99+' : unread})` : ''}</NavLink><button type="button" onClick={logout}><LogOut aria-hidden="true" />Log out</button></>}
           </nav>
           {!user && <div className="site-mobile-auth"><Link to="/login">Log in</Link><Link to="/register">Join as a donor<ArrowRight aria-hidden="true" /></Link></div>}

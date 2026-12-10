@@ -254,7 +254,7 @@ export default function DonorSearchPage({
   const donors = results ? [...results.registered, ...results.directory] : [];
 
   return (
-    <div className="directory-workspace space-y-6">
+    <div className={`directory-workspace space-y-6 ${hasQuery ? '' : 'directory-workspace-start'}`}>
       <BloodHelpNotice />
       {!hasQuery && (
         <header className="web-page-heading web-page-heading-illustrated search-page-heading">

@@ -1,15 +1,22 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router';
-import { ArrowRight, CalendarDays, ChevronRight, Droplet, LockKeyhole, MapPin, Search } from 'lucide-react';
+import { ArrowRight, CalendarDays, ChevronRight, Droplet, HeartHandshake, LockKeyhole, MapPin, PhoneCall, Search } from 'lucide-react';
 import { api } from '../lib/api';
 import { requestLocation } from '../lib/requestLocation';
 import { readSearchDraft, writeSearchDraft } from '../lib/searchDraft';
 import Doodle from '../components/Doodle';
 import Select from '../components/Select';
 import { BD_LOCATION_NAMES } from '../lib/locations';
+import { BLOOD_GROUPS } from '../lib/blood';
 
 type RecentRequest = { id: string; blood_group: string; units_required?: number; hospital_name?: string; upazila?: string; needed_by?: string; location?: { area_name?: string }; match_reasons?: string[] };
-const groups = ['A+', 'A-', 'B+', 'B-', 'O+', 'O-', 'AB+', 'AB-'];
+// Same order as donor search, so each group sits in the same place on every page.
+const groups = BLOOD_GROUPS;
+const steps = [
+  { icon: Search, title: 'Search nearby donors', text: 'Pick the blood group and area. No account needed, and donor numbers stay hidden.' },
+  { icon: HeartHandshake, title: 'Post your request', text: 'Add the patient’s details. Your request goes live so nearby donors can reach you.' },
+  { icon: PhoneCall, title: 'Call a donor', text: 'Verify your phone to see a donor’s number. Close the request once you have blood.' }
+];
 
 export default function LandingPage({ user }: { user: any }) {
   const [requests, setRequests] = useState<RecentRequest[] | null>(null);
@@ -86,10 +93,18 @@ export default function LandingPage({ user }: { user: any }) {
       </form>
     </section>
 
+    <section className="home-steps" aria-labelledby="home-steps-title">
+      <div className="home-section-heading"><div><p className="home-eyebrow">How drop. works</p><h2 id="home-steps-title">Blood help in three steps</h2></div><Link to="/about">Learn more <ArrowRight aria-hidden="true" /></Link></div>
+      <ol className="home-steps-list">{steps.map(({ icon: Icon, title, text }, index) => <li key={title}>
+        <span className="home-step-icon"><Icon aria-hidden="true" /></span>
+        <div><p className="home-step-number">Step {index + 1}</p><h3>{title}</h3><p>{text}</p></div>
+      </li>)}</ol>
+    </section>
+
     <section aria-labelledby="recent-requests-title" className="home-recent">
       <div className="home-section-heading"><div><p className="home-eyebrow">Recent blood requests</p><h2 id="recent-requests-title">{hasDonorProfile ? 'Requests where you can help' : feedIsPersonal ? 'Helpful matches start with your details' : 'People in your community need help'}</h2>{hasDonorProfile && <p>Near you, with the same or a compatible blood group.</p>}</div><Link to={hasDonorProfile ? '/profile/donor-requests' : feedIsPersonal ? '/profile/donor' : '/requests'}>{hasDonorProfile ? 'Your matches' : feedIsPersonal ? 'Add donor details' : 'View all requests'} <ArrowRight aria-hidden="true" /></Link></div>
       {error && <p className="home-request-message" role="status">{hasDonorProfile ? 'Your matched requests are temporarily unavailable.' : 'Requests are temporarily unavailable.'} <button onClick={load}>Try again</button></p>}
-      {requests === null ? !error && <div role="status" aria-label="Loading recent requests" className="home-request-list home-skeletons">{[0, 1].map(key => <div key={key} className="home-request home-skeleton" aria-hidden="true"><span /><div><i /><i /><i /></div></div>)}</div> : requests.length === 0 ? <p className="home-request-message">{hasDonorProfile ? 'No nearby compatible requests need you right now.' : user ? 'Add your donor details to see nearby compatible requests.' : 'No active requests right now.'}</p> : <div className="home-request-list">{requests.map(request => <Link className="home-request" key={request.id} to={`/request/${request.id}`}>
+      {requests === null ? !error && <div role="status" aria-label="Loading recent requests" className="home-request-list home-skeletons">{[0, 1].map(key => <div key={key} className="home-request home-skeleton" aria-hidden="true"><span /><div><i /><i /><i /></div></div>)}</div> : requests.length === 0 ? <p className="home-request-message home-request-empty"><HeartHandshake aria-hidden="true" /><span>{hasDonorProfile ? 'No nearby compatible requests need you right now.' : user ? 'Add your donor details to see nearby compatible requests.' : 'No open requests right now. New requests from your community will appear here.'}</span></p> : <div className="home-request-list">{requests.map(request => <Link className="home-request" key={request.id} to={`/request/${request.id}`}>
         <span className="home-request-group"><Droplet aria-hidden="true" fill="currentColor" strokeWidth={0} /><span>{request.blood_group}</span></span>
         <div className="home-request-copy">
           <div className="home-request-title"><h3>{request.hospital_name || `Need ${request.units_required || 1} ${(request.units_required || 1) === 1 ? 'unit' : 'units'} of blood`}</h3>{request.needed_by && <span className="home-request-urgency">{new Date(request.needed_by).getTime() - Date.now() < 86400000 ? 'Urgent' : 'Scheduled'}</span>}</div>

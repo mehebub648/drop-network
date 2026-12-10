@@ -175,7 +175,10 @@ review that open `PLAN.md` limitation before replacing a populated table.
 - Without local Docker, preview CSS/markup changes by injecting a `<style>` with the
   new rules into `https://findadrop.org` in the browser pane; inspection only,
   nothing is deployed. If browser-pane screenshots crop the right edge at phone
-  widths, open a fresh tab and set the viewport there.
+  widths, open a fresh tab and set the viewport there. The site CSP blocks `eval`,
+  so keep preview CSS in `localStorage` and re-inject it after each navigation.
+  Injected CSS is unlayered and beats Tailwind utilities; the real rules sit in the
+  components layer and lose to them, so don't rely on overriding a utility.
 - Keep entry animations on page wrappers opacity-only or `backwards`-filled:
   a lingering `transform` makes `position: fixed` sheets inside the page anchor
   to that element instead of the viewport.

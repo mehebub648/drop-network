@@ -29,7 +29,7 @@ export default function DonorResultCard({
   const availability = availabilityLabel(donor.availability_status);
 
   return (
-    <article className="donor-result-row group flex min-w-0 flex-col gap-4 py-5 sm:flex-row sm:items-center sm:py-6">
+    <article className="donor-result-row group flex min-w-0 flex-col gap-4 px-4 py-5 sm:flex-row sm:items-center sm:px-6 sm:py-6">
       <div className="flex min-w-0 flex-1 items-start gap-4">
         <span className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-full border-2 border-red-200 bg-rose-50 text-lg font-extrabold text-red-700">
           {donor.blood_group}
@@ -81,13 +81,13 @@ export default function DonorResultCard({
         </div>
       </div>
 
-      <div className="grid grid-cols-2 gap-2 sm:w-64 sm:shrink-0">
-        <button type="button" onClick={() => onView(donor)} className="button button-secondary w-full gap-2">
+      <div className="grid grid-cols-2 gap-2 sm:flex sm:shrink-0">
+        <button type="button" onClick={() => onView(donor)} className="button button-secondary w-full gap-2 whitespace-nowrap sm:w-auto">
           <Eye className="h-4 w-4" aria-hidden="true" />
           View profile
         </button>
         {donor.is_current_user ? (
-          <Link to="/profile/donor" className="button button-primary w-full gap-2">
+          <Link to="/profile/donor" className="button button-primary w-full gap-2 whitespace-nowrap sm:w-auto">
             <UserRound className="h-4 w-4" aria-hidden="true" />
             Manage profile
           </Link>
@@ -96,10 +96,10 @@ export default function DonorResultCard({
             type="button"
             disabled={!donor.has_phone || busy}
             onClick={() => onSelect(donor)}
-            className="button button-primary w-full gap-2"
+            className="button button-primary w-full gap-2 whitespace-nowrap sm:w-auto"
           >
             <Phone className="h-4 w-4" aria-hidden="true" />
-            {busy ? 'Opening...' : 'Copy Phone Number'}
+            {busy ? 'Opening…' : 'Copy number'}
           </button>
         )}
       </div>

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
-import { Activity, ArrowRight, ChevronDown, Droplet, Mail, ShieldCheck } from 'lucide-react';
+import { Activity, ChevronDown, Droplet, Mail, ShieldCheck } from 'lucide-react';
 
 const compactFooterQuery = '(max-width: 700px)';
 
@@ -49,7 +49,6 @@ export default function Footer({ compact = false }: { compact?: boolean }) {
             <p>A community-powered way to find blood donors and coordinate urgent requests responsibly across Bangladesh.</p>
             <small><Activity aria-hidden="true" /> Coordination, not clinical care</small>
           </div>
-          <Link to="/register" className="site-footer-join">Join as a donor<ArrowRight aria-hidden="true" /></Link>
         </div>
         <div className="site-footer-links">
           {columns.map(column => {

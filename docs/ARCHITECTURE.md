@@ -1,6 +1,19 @@
 # Drop Network Architecture
 
-Current application version: `0.0.179`
+Current application version: `0.0.180`
+
+### Site-wide design pass (0.0.180)
+
+The homepage adds a three-step "How drop. works" section (`.home-steps` in
+`home.css`) between the hero and recent requests, and its blood groups use the
+shared `BLOOD_GROUPS` order. Shared fixes live at the end of `site-shell.css`:
+cards (`.surface`, community rows, profile/admin panels) get a visible border on
+the web shell only (`.site-shell-tabbed`), secondary buttons regain the outline
+`website.css` strips, the donor-search start screen is a centered 760px column
+(`.directory-workspace-start`), heading asides are capped at 380px, and info pages
+keep a 72ch line length with swipeable contents chips below 960px. The footer no
+longer repeats "Join as a donor"; Administration stays in the footer only. Donor
+result actions are single-line ("Copy number") with padded rows.
 
 ### Leaner donor search (0.0.178–0.0.179)
 
@@ -568,7 +581,7 @@ Routes:
   needed. New verified phones continue through private DOB/location, optional
   donor enrollment and conditional donation/availability details, then password.
   Only the chosen call contact is published, while the request owner remains private.
-  Copy Phone Number performs an explicit recorded reveal and copies the number.
+  Copy number performs an explicit recorded reveal and copies the number.
   Guests receive three distinct numbers per request before guided authentication.
   Rank the selected upazila first; below 30 local matches, append other upazilas
   in the same district. Priority is availability (missing means available),

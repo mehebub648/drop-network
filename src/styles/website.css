@@ -353,8 +353,6 @@ button.search-group-chip > span:last-child { font-size: 13px; }
 .web-page-heading-illustrated.web-page-heading-with-aside { grid-template-columns: 100px minmax(0, 1fr) auto; }
 .page-heading-doodle { width: 100px; height: 100px; }
 .empty-state-doodle { width: 124px; height: 124px; margin: 0 auto 14px; }
-.search-page-heading { position: relative; padding: 16px 22px; border: 0; }
-.search-page-heading::before { position: absolute; z-index: -1; inset: 3px 48% 3px -18px; border-radius: 48% 52% 45% 55%; background: var(--color-sky); content: ''; }
 .profile-overview-companion { position: relative; display: flex; min-width: 15rem; align-items: center; justify-content: flex-end; gap: 10px; }
 .profile-overview-doodle { width: 108px; height: 108px; }
 .profile-overview { overflow: visible; border-radius: 38px 24px 42px 28px; background: var(--color-blush); }
@@ -415,8 +413,6 @@ button.search-group-chip > span:last-child { font-size: 13px; }
   .web-page-heading-illustrated, .web-page-heading-illustrated.web-page-heading-with-aside { grid-template-columns: 76px minmax(0, 1fr); gap: 14px; }
   .page-heading-doodle { width: 76px; height: 76px; }
   .web-page-heading-illustrated.web-page-heading-with-aside > :last-child { grid-column: 1 / -1; }
-  .search-page-heading { padding: 13px 15px; }
-  .search-page-heading::before { inset: 4px 35% 4px -12px; }
   .home-hero::before { inset: 0 -10px auto; height: 355px; border-radius: 0 0 47% 53% / 0 0 18% 22%; }
   .home-intro { min-height: 0; padding: 190px 4px 32px; text-align: center; }
   .home-mascot { top: -20px; right: auto; left: calc(50% - 105px); width: 210px; height: 210px; }

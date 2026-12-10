@@ -4,7 +4,7 @@ This file is the live backlog for the project. Agents must read it before
 starting work, remove items once they are completed, and append any new finding
 that deserves tracking. See the "Plan File" section in `AGENTS.md` for the rules.
 
-Status snapshot taken at version `0.0.179`. Items are grouped by how they can be
+Status snapshot taken at version `0.0.180`. Items are grouped by how they can be
 delivered.
 
 ---
@@ -13,13 +13,16 @@ delivered.
 
 ### Code quality / polish
 
-- [ ] Verify the 0.0.173–0.0.179 web-first mobile website on
+- [ ] Verify the 0.0.173–0.0.180 web-first mobile website on
   `https://findadrop.org/` with a real phone browser: no app cover, floating tabs
   and sliding indicator (`src/components/Layout.tsx`), tab bar hiding while typing,
   header tuck on scroll, donor-search sticky Continue above the tabs, footer
   `<details>`, call-outcome prompt on mobile, simplified hero, keyboard handling
   for the hospital, reason and long-Select search fields, reduced-motion behavior, and
   desktop unchanged. Typecheck/bundle were not run locally (no Docker).
+  For 0.0.180 also check the homepage steps section, the centered donor search,
+  one-line result actions, and signed-in pages (profile, editor, admin) now that
+  cards and secondary buttons have visible outlines; those were not previewed.
 
 - [ ] Complete Google Play account/declarations/reviewer access and testing gates
   before publication. A free `drop.` record now exists in the Personal account;

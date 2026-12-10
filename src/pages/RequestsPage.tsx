@@ -156,12 +156,14 @@ export default function RequestsPage({ user, authLoading = false }: { user?: any
   const filterCount = [groupFilter, districtFilter, urgentOnly].filter(Boolean).length;
   const visibleCount = hasFilters ? pagination.exact_total : pagination.total;
   const hasAnyRequests = requests.length > 0 || otherRequests.length > 0;
+  // A count and filters add nothing to an empty, unfiltered list.
+  const showToolbar = loading || Boolean(error) || hasFilters || hasAnyRequests;
 
   return (
     <div className="space-y-5 sm:space-y-6">
       <PageHeader illustration="search" eyebrow="A little help matters" title="Who can you help today?" description="Find a request. Make a connection." aside={<Link to="/directory" className="button button-primary"><Plus className="h-4 w-4" aria-hidden="true" />New request</Link>} />
 
-      <div className="flex min-h-12 items-center justify-between gap-3 border-b border-slate-200 px-1 pb-3"><p className="text-sm font-extrabold text-slate-700" aria-live="polite">{loading ? 'Loading requests…' : `${visibleCount} ${hasFilters ? 'matching' : 'active'} request${visibleCount === 1 ? '' : 's'}`}</p><button ref={filterButtonRef} type="button" onClick={() => setFiltersOpen(true)} className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-xl px-3 text-sm font-extrabold text-primary hover:bg-rose-50" aria-haspopup="dialog"><SlidersHorizontal className="h-4 w-4" aria-hidden="true" /> Filters{filterCount ? ` (${filterCount})` : ''}</button></div>
+      {showToolbar && <div className="flex min-h-12 items-center justify-between gap-3 border-b border-slate-200 px-1 pb-3"><p className="text-sm font-extrabold text-slate-700" aria-live="polite">{loading ? 'Loading requests…' : `${visibleCount} ${hasFilters ? 'matching' : 'active'} request${visibleCount === 1 ? '' : 's'}`}</p><button ref={filterButtonRef} type="button" onClick={() => setFiltersOpen(true)} className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-xl px-3 text-sm font-extrabold text-primary hover:bg-rose-50" aria-haspopup="dialog"><SlidersHorizontal className="h-4 w-4" aria-hidden="true" /> Filters{filterCount ? ` (${filterCount})` : ''}</button></div>}
 
       {loading ? (
         <Surface className="divide-y divide-slate-100" aria-label="Loading requests" role="status">{[0, 1, 2].map(item => <div key={item} className="flex animate-pulse gap-4 p-4 sm:p-5" aria-hidden="true"><div className="h-16 w-16 shrink-0 rounded-2xl bg-slate-100" /><div className="flex-1 space-y-3 py-1"><div className="h-3 w-1/4 rounded bg-slate-100" /><div className="h-4 w-3/5 rounded bg-slate-100" /><div className="h-3 w-2/5 rounded bg-slate-100" /></div></div>)}<span className="sr-only">Loading blood requests…</span></Surface>
