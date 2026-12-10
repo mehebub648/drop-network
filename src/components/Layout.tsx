@@ -21,7 +21,15 @@ const secondaryNavigation = [
   { label: 'Administration', to: '/admin', icon: ShieldCheck, end: false }
 ];
 
-const focusableSelector = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
+// Phone and tablet browsers get app-style tabs for the main journeys.
+const tabNavigation = [
+  { label: 'Home', to: '/', icon: Home, end: true },
+  { label: 'Donors', to: '/directory', icon: Search, end: false },
+  { label: 'Requests', to: '/requests', icon: Droplet, end: false },
+  { label: 'Community', to: '/community', icon: UsersRound, end: false }
+];
+
+const focusableSelector ='a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 export default function Layout({ children, user, onLogout, otpBypassEnabled }: {
   children: ReactNode; user: any; onLogout: () => void; otpBypassEnabled: boolean;
@@ -29,6 +37,7 @@ export default function Layout({ children, user, onLogout, otpBypassEnabled }: {
   const [unread, setUnread] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
   const mobilePanel = useRef<HTMLDivElement>(null);
   const moreButton = useRef<HTMLButtonElement>(null);
@@ -49,6 +58,13 @@ export default function Layout({ children, user, onLogout, otpBypassEnabled }: {
   }, [user]);
 
   useEffect(() => { setMenuOpen(false); setMoreOpen(false); }, [pathname]);
+
+  useEffect(() => {
+    const update = () => setScrolled(window.scrollY > 8);
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    return () => window.removeEventListener('scroll', update);
+  }, []);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -98,9 +114,9 @@ export default function Layout({ children, user, onLogout, otpBypassEnabled }: {
   };
 
   return (
-    <div className={`web-shell site-shell ${user ? 'web-shell-member site-shell-member' : ''} ${embedded ? 'web-shell-embedded site-shell-embedded' : ''}`}>
+    <div className={`web-shell site-shell ${user ? 'web-shell-member site-shell-member' : ''} ${embedded ? 'web-shell-embedded site-shell-embedded' : 'site-shell-tabbed'}`}>
       <a href="#main-content" className="web-skip-link">Skip to main content</a>
-      <header className="site-header">
+      <header className={`site-header ${scrolled ? 'site-header-scrolled' : ''}`}>
         <div className="site-header-inner">
           <Link to="/" className="site-brand" aria-label="drop. home">
             <span className="site-brand-mark"><Droplet fill="currentColor" aria-hidden="true" /></span>
@@ -121,6 +137,7 @@ export default function Layout({ children, user, onLogout, otpBypassEnabled }: {
               <Link to="/profile" className="site-account-link"><span>{String(user.name || 'D').charAt(0).toUpperCase()}</span><b>My account</b></Link>
               <button type="button" className="site-icon-button" onClick={logout} aria-label="Log out"><LogOut aria-hidden="true" /></button>
             </div> : <div className="site-guest-actions"><Link to="/login" className="site-login-link">Log in</Link><Link to="/register" className="site-join-link">Join as a donor<ArrowRight aria-hidden="true" /></Link></div>}
+            {!user && <Link to="/register" className="site-compact-join">Join<span className="sr-only"> as a donor</span></Link>}
             <button ref={menuButton} type="button" className="site-menu-toggle" aria-expanded={menuOpen} aria-controls="site-mobile-navigation" aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'} onClick={() => setMenuOpen(open => !open)}>{menuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}</button>
           </div>
         </div>
@@ -145,6 +162,13 @@ export default function Layout({ children, user, onLogout, otpBypassEnabled }: {
         <main id="main-content" className="web-main site-main" tabIndex={-1}>{children}</main>
         {!embedded && <Footer compact />}
       </div>
+      {!embedded && <nav aria-label="Quick navigation" className="site-tabbar">
+        {tabNavigation.map(({ label, to, icon: Icon, end }) => <NavLink key={to} to={to} end={end} className="site-tab"><Icon aria-hidden="true" /><span>{label}</span></NavLink>)}
+        <NavLink to={user ? '/profile' : '/login'} className={({ isActive }) => `site-tab ${isActive || pathname === '/register' ? 'active' : ''}`}>
+          {user ? <span className="site-tab-avatar" aria-hidden="true">{String(user.name || 'D').charAt(0).toUpperCase()}{unread > 0 && <i />}</span> : <UserRound aria-hidden="true" />}
+          <span>{user ? 'Account' : 'Sign in'}</span>{user && unread > 0 && <span className="sr-only">, {unread} unread notifications</span>}
+        </NavLink>
+      </nav>}
     </div>
   );
 }

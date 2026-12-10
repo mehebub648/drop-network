@@ -15,7 +15,10 @@
   Both stylesheets use the components layer so Tailwind utilities retain precedence.
 - The shared horizontal shell is in `src/styles/site-shell.css`; the selected
   homepage presentation is in `src/styles/home.css`, imported after `website.css`.
-  Keep the native Android and mobile app-cover boundaries when changing web styles.
+  Keep the native Android (embedded `data-drop-android`) boundary when changing web styles.
+- The website is the main product on every device. Never gate mobile browsers
+  behind an app-download screen or push visitors to install the Android app.
+  The mobile bottom tab bar lives in `Layout.tsx` / `site-shell.css`.
 
 ## Plan File (PLAN.md)
 - Read [PLAN.md](./docs/PLAN.md) before starting work and check whether any planned item covers the current task.

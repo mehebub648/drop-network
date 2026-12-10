@@ -2,14 +2,12 @@ import { FormEvent, useState } from 'react';
 import { KeyRound, Send, Trash2 } from 'lucide-react';
 import { Link } from 'react-router';
 import GuidedForm from '../../components/GuidedForm';
-import { isMobileBrowser } from '../../components/MobileAppCover';
 import { api } from '../../lib/api';
 import { InfoPage } from './InfoPage';
 
 type RequestState = { busy: boolean; message: string; error: boolean };
 
 export default function DeleteAccountPage({ user }: { user: any }) {
-  const mobile = isMobileBrowser();
   const [form, setForm] = useState({ name: '', phone: '', details: '' });
   const [state, setState] = useState<RequestState>({ busy: false, message: '', error: false });
 
@@ -48,7 +46,7 @@ export default function DeleteAccountPage({ user }: { user: any }) {
       <section>
         <h2>Delete it yourself</h2>
         <p>Account deletion is permanent. It signs you out everywhere, removes your donor profile and private account details, cancels active blood requests, and removes community posts you authored. Coordination and safety records that need to remain are anonymized.</p>
-        {mobile ? <p className="mt-3">In the Android app, open Profile → Settings → Delete my account. You can also send the request below from this browser without reinstalling the app.</p> : user ? (
+        {user ? (
           <Link to="/profile/settings" className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-xl bg-red-50 px-5 py-3 font-bold text-red-700 hover:bg-red-100">
             <Trash2 className="h-4 w-4" aria-hidden="true" /> Open profile settings
           </Link>

@@ -2,6 +2,27 @@
 
 Current application version: `0.0.171`
 
+### Web-first mobile website (0.0.173)
+
+The website is the primary experience on phones, tablets and desktops.
+`MobileAppCover` and its user-agent gate were removed, so every route renders the
+full site in mobile browsers, and `CallOutcomeGate` now runs on every device.
+`/delete-account` no longer shows Android-only instructions. The APK route and
+`android_download_url` public config stay for existing native clients, but the
+website no longer links to them; earlier sections that mention the app cover
+describe past releases.
+
+`Layout.tsx` renders a `site-tabbar` (Home, Donors, Requests, Community,
+Sign in/Account with an unread dot) below 981px, except inside the embedded
+Android shell. `site-shell.css` reserves its height plus the bottom safe area,
+lifts sticky `.search-step-navigation` / `.profile-editor-actions` above it, and
+slides it away while a text field has focus (`:has(...:focus)`). The header gains
+a scrolled shadow and a compact Join action below 701px; `Footer.tsx` uses
+`<details>` groups below 701px. `home.css` compacts the hero below 561px so all
+eight blood groups show on the first phone screen, and `LandingPage` scrolls the
+district field into view after a group is chosen. `index.html` adds
+`viewport-fit=cover` and a white theme color; `sw.js` uses cache `drop-shell-v4`.
+
 ### Play reviewer sign-in (0.0.171)
 
 `server/phone.ts` keeps ordinary Bangladesh phone normalization strict and offers

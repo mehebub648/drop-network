@@ -1,6 +1,6 @@
 # Drop Network Architecture
 
-Current application version: `0.0.172`
+Current application version: `0.0.173`
 
 The public `/safety#child-safety` standard documents the existing native safety
 ticket path and community report path. Authorized operations staff review those
@@ -9,6 +9,11 @@ queues and can remove community content, restrict accounts and record outcomes.
 The privately provisioned Play reviewer account uses one fixed non-routable
 identifier for password sign-in. Registration/recovery phone validation stays
 strict, and the identifier is excluded from SMS delivery and public donor search.
+
+The website is the primary experience on all devices (0.0.173). Mobile browsers
+are no longer gated by an app-download cover; below 981px `Layout` adds a fixed
+bottom tab bar (hidden while a text field has focus, offset for sticky form
+actions and safe areas), and below 701px the footer groups collapse.
 
 The website uses a shared horizontal navigation header and the selected Kindred
 Community homepage, with blood-group/district search continuing into the existing

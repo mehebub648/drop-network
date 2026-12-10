@@ -3,7 +3,6 @@ import { BrowserRouter, Navigate, Route, Routes, useSearchParams } from 'react-r
 import { Droplets } from 'lucide-react';
 import { api, experienceApi } from './lib/api';
 import ErrorBoundary from './components/ErrorBoundary';
-import MobileAppCover, { isMobileBrowser } from './components/MobileAppCover';
 import Layout from './components/Layout';
 import LandingPage from './pages/LandingPage';
 import LoginPage from './pages/LoginPage';
@@ -51,8 +50,6 @@ export default function App() {
   const [user, setUser] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [otpBypassEnabled, setOtpBypassEnabled] = useState(false);
-  const [mobileBrowser] = useState(isMobileBrowser);
-  const [androidDownloadUrl, setAndroidDownloadUrl] = useState<string | null>(null);
 
   const fetchUser = async () => {
     try {
@@ -68,10 +65,7 @@ export default function App() {
     void experienceApi.initializeGuest().catch(() => {});
     fetchUser();
     void api.getPublicConfig()
-      .then(config => {
-        setOtpBypassEnabled(Boolean(config.otp_bypass_enabled));
-        setAndroidDownloadUrl(config.android_download_url || null);
-      })
+      .then(config => setOtpBypassEnabled(Boolean(config.otp_bypass_enabled)))
       .catch(() => setOtpBypassEnabled(false));
   }, []);
 
@@ -93,7 +87,6 @@ export default function App() {
     <BrowserRouter>
       <ErrorBoundary>
         <RouteMetadata />
-        <MobileAppCover mobile={mobileBrowser} downloadUrl={androidDownloadUrl}>
         <Layout user={user} onLogout={handleLogout} otpBypassEnabled={otpBypassEnabled}>
           <Routes>
             <Route path="/" element={<LandingPage user={user} />} />
@@ -144,9 +137,8 @@ export default function App() {
             <Route path="/admin" element={<AdminAuthGate>{admin => <DeferredRoute label="Loading operations…"><AdminPage user={{ ...admin, name: admin.name || admin.username, phone: '' }} onOtpBypassChange={setOtpBypassEnabled} onSignedOut={() => window.location.assign('/admin/login')} /></DeferredRoute>}</AdminAuthGate>} />
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
-          {!mobileBrowser && <CallOutcomeGate user={user} />}
+          <CallOutcomeGate user={user} />
         </Layout>
-        </MobileAppCover>
       </ErrorBoundary>
     </BrowserRouter>
   );

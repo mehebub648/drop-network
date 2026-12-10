@@ -1,5 +1,20 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
-import { Activity, ArrowRight, Droplet, Mail, ShieldCheck } from 'lucide-react';
+import { Activity, ArrowRight, ChevronDown, Droplet, Mail, ShieldCheck } from 'lucide-react';
+
+const compactFooterQuery = '(max-width: 700px)';
+
+function useCompactFooter() {
+  const [compact, setCompact] = useState(() => typeof window !== 'undefined' && window.matchMedia(compactFooterQuery).matches);
+  useEffect(() => {
+    const query = window.matchMedia(compactFooterQuery);
+    const update = () => setCompact(query.matches);
+    update();
+    query.addEventListener('change', update);
+    return () => query.removeEventListener('change', update);
+  }, []);
+  return compact;
+}
 
 const columns = [
   { title: 'Use drop.', links: [
@@ -21,6 +36,8 @@ const columns = [
 ];
 
 export default function Footer({ compact = false }: { compact?: boolean }) {
+  // Phones get collapsible link groups; wider screens always show every group.
+  const collapsible = useCompactFooter();
   return (
     <footer className={`site-footer ${compact ? 'site-footer-compact' : ''}`}>
       <div className="site-footer-inner">
@@ -35,10 +52,12 @@ export default function Footer({ compact = false }: { compact?: boolean }) {
           <Link to="/register" className="site-footer-join">Join as a donor<ArrowRight aria-hidden="true" /></Link>
         </div>
         <div className="site-footer-links">
-          {columns.map(column => <div key={column.title}>
-            <h2>{column.title}</h2>
-            <ul>{column.links.map(link => <li key={`${link.to}:${link.label}`}><Link to={link.to}>{link.label}</Link></li>)}</ul>
-          </div>)}
+          {columns.map(column => {
+            const links = <ul>{column.links.map(link => <li key={`${link.to}:${link.label}`}><Link to={link.to}>{link.label}</Link></li>)}</ul>;
+            return collapsible
+              ? <details key={column.title} className="site-footer-group"><summary><h2>{column.title}</h2><ChevronDown aria-hidden="true" /></summary>{links}</details>
+              : <div key={column.title}><h2>{column.title}</h2>{links}</div>;
+          })}
         </div>
         <div className="site-footer-bottom">
           <p>© {new Date().getFullYear()} drop<span>.</span> Every donor matters.</p>

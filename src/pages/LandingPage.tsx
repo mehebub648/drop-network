@@ -17,6 +17,16 @@ export default function LandingPage({ user }: { user: any }) {
   const [district, setDistrict] = useState('');
   const [searchError, setSearchError] = useState('');
   const groupRef = useRef<HTMLButtonElement>(null);
+  const districtRef = useRef<HTMLLabelElement>(null);
+  const chooseGroup = (item: string) => {
+    setBloodGroup(item);
+    setSearchError('');
+    // On phones the district field sits below the fold; bring the next step into view.
+    if (!district && window.matchMedia('(max-width: 560px)').matches) {
+      const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      districtRef.current?.scrollIntoView({ block: 'nearest', behavior: smooth ? 'smooth' : 'auto' });
+    }
+  };
   const [error, setError] = useState(false);
   const navigate = useNavigate();
   const hasDonorProfile = Boolean(user?.donor_profile);
@@ -70,9 +80,9 @@ export default function LandingPage({ user }: { user: any }) {
           <div><p className="home-search-kicker">Find donors</p><h2 id="home-search-title">Which blood group?</h2><p>Select a blood group and district to find donors near you.</p></div>
         </div>
         <div className="home-blood-groups" role="group" aria-label="Blood group needed">
-          {groups.map((item, index) => <button ref={index === 0 ? groupRef : undefined} type="button" key={item} aria-label={`${item} blood group`} aria-pressed={bloodGroup === item} onClick={() => { setBloodGroup(item); setSearchError(''); }}><Droplet aria-hidden="true" fill="currentColor" strokeWidth={0} /><span>{item}</span></button>)}
+          {groups.map((item, index) => <button ref={index === 0 ? groupRef : undefined} type="button" key={item} aria-label={`${item} blood group`} aria-pressed={bloodGroup === item} onClick={() => chooseGroup(item)}><Droplet aria-hidden="true" fill="currentColor" strokeWidth={0} /><span>{item}</span></button>)}
         </div>
-        <label className="home-district">District
+        <label ref={districtRef} className="home-district">District
           <Select value={district} onChange={event => setDistrict(event.target.value)} required aria-label="District" className="home-district-select">
             <option value="" disabled>Select your district</option>
             {BD_LOCATION_NAMES.map(name => <option key={name} value={name}>{name}</option>)}

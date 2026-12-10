@@ -6,7 +6,7 @@
 
 This contains everything you need to run your app locally.
 
-Current version: `0.0.172`
+Current version: `0.0.173`
 
 The public child safety standard is at `/safety#child-safety`. It explicitly
 prohibits child sexual abuse and exploitation, points to the in-app safety
@@ -23,11 +23,13 @@ the white website palette, claim flow and selected-group donor counts.
 The legacy hosting address remains available for older Android clients, and
 `www.findadrop.org` redirects to the apex. Google Play publication remains on hold.
 
-The desktop website uses a shared horizontal navigation header and consistent workspace
-across donor search, requests, community, accounts and administration. Phones
-use the app download cover; profile invitations and their account-creation flow,
-privacy, safety, support, account deletion and listing removal remain
-available in mobile browsers. Website theme styles live in `src/styles/`.
+The website is Drop's main experience on every device. It uses a shared
+horizontal navigation header and consistent workspace across donor search,
+requests, community, accounts and administration. Since 0.0.173 phones and
+tablets get the full website (no app-download cover) with an app-style bottom
+tab bar (Home, Donors, Requests, Community, Sign in/Account) that hides while
+typing, a compact Join action, collapsible footer groups and a phone-first
+homepage search. Website theme styles live in `src/styles/`.
 
 Version 0.0.170 applies the selected community homepage redesign, with blood group
 and district selection continuing into the existing donor-search flow. Shared web
@@ -54,12 +56,10 @@ checking, 190 unit tests, experience/outage/admin/invitation integration and the
 production bundle passed. Real recipient campaign acceptance remains a separate
 check; no bulk SMS was sent during validation.
 
-The native Android app is the primary mobile experience. Desktop browsers use
-the website; mobile browsers show an app-download cover. Privacy, terms, safety,
-support, profile invitations, their account-creation flow, account deletion and
-listing removal remain accessible on every device. A signed APK in
-`data/releases/drop-android.apk` is served at `/downloads/drop-android.apk`;
-`ANDROID_APP_URL` can instead point to a real HTTPS store/download destination.
+The native Android app is optional; the website never asks visitors to install
+it. For existing app users, a signed APK in `data/releases/drop-android.apk` is
+still served at `/downloads/drop-android.apk`, and public config still reports it
+(or `ANDROID_APP_URL`), but the website does not link to or promote it.
 
 Account sign-in uses a phone number and password. Registration verifies the
 phone through Messavo SMS; forgotten-password recovery verifies a separate,
